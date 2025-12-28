@@ -7,30 +7,29 @@ Data QBits ship a template changelog that host apps use to generate final change
 The template uses `${prefix}` tokens and section markers:
 
 ```xml
-<!-- SECTION: exampleEntity -->
-<changeSet id="${prefix}-create-example-entity-v1" author="example-data-qbit">
-   <createTable tableName="${prefix}_example_entity">
+<!-- SECTION: country -->
+<changeSet id="${prefix}-create-country-v1" author="geo-data-qbit">
+   <createTable tableName="${prefix}_country">
       <column name="id" type="INT" autoIncrement="true">
          <constraints primaryKey="true"/>
       </column>
-      <column name="code" type="VARCHAR(50)">
-         <constraints nullable="false" unique="true"/>
+      <column name="alpha2_code" type="VARCHAR(2)">
+         <constraints nullable="false"/>
       </column>
       ...
    </createTable>
 </changeSet>
-<!-- END SECTION: exampleEntity -->
+<!-- END SECTION: country -->
 ```
 
 ## Generator Usage
 
 ```java
-// Generate changelog during build or setup
-ExampleLiquibaseGenerator.generate(
-   new ExampleDataQBitConfig()
+GeoDataLiquibaseGenerator.generate(
+   new GeoDataQBitConfig()
       .withTableNamePrefix("shipping")
-      .withEnableExampleChildEntity(true),
-   Path.of("src/main/resources/db/generated/shipping-example-changelog.xml"));
+      .withEnableCity(true),
+   Path.of("src/main/resources/db/generated/shipping-geo-changelog.xml"));
 ```
 
 ## Generated Output
@@ -38,8 +37,8 @@ ExampleLiquibaseGenerator.generate(
 With prefix "shipping":
 
 ```xml
-<changeSet id="shipping-create-example-entity-v1" author="example-data-qbit">
-   <createTable tableName="shipping_example_entity">
+<changeSet id="shipping-create-country-v1" author="geo-data-qbit">
+   <createTable tableName="shipping_country">
       ...
    </createTable>
 </changeSet>
@@ -51,28 +50,19 @@ With prefix "shipping":
 <!-- Host app's master-changelog.xml -->
 <databaseChangeLog>
    <include file="db/app-changelog.xml"/>
-   <include file="db/generated/shipping-example-changelog.xml"/>
-   <include file="db/generated/billing-example-changelog.xml"/>
+   <include file="db/generated/shipping-geo-changelog.xml"/>
+   <include file="db/generated/billing-geo-changelog.xml"/>
 </databaseChangeLog>
 ```
 
 ## Section Removal
 
-Disabled tables are removed by their section markers:
-
-```java
-// With enableExampleChildEntity=false
-// The <!-- SECTION: exampleChildEntity --> block is removed
-```
+Disabled tables are removed by their section markers. With `enableCity=false`, the `<!-- SECTION: city -->` block is excluded from output.
 
 ## Changeset ID Convention
-
-Use prefix in changeset IDs to avoid collisions across instances:
 
 ```
 ${prefix}-create-{table}-v{version}
 ```
 
-Examples:
-- `shipping-create-example-entity-v1`
-- `billing-create-example-entity-v1`
+Examples: `shipping-create-country-v1`, `billing-create-state-province-v1`
