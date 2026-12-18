@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `0.3.0-RC.1` should not be used.
 
 ### Changed
+- Build 0.3.0-RC.4 locally with QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. Keep Gitea publishing disabled.
+- Use the parent build configuration across both modules. Keep command help on standard output and send acquisition progress to the logger.
 - `GeoDataQBitProducer.VERSION` is `0.3.0`.
 - Built against `qqq-bom-pom` 4.1.0-RC.26 with `qbit-build-parent` 2.2.1 (as 0.3.0-RC.1 was); the 0.2 line was built against
   4.1.0-RC.21.

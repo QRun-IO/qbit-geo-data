@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Country entity for geographic reference data.
- **
- ** Based on ISO 3166-1 standard.
- ** Natural key: alpha2Code (e.g., "US", "CA", "MX")
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.model;
 
 
@@ -13,6 +12,12 @@ import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 
 
+/*******************************************************************************
+ ** Country entity for geographic reference data.
+ **
+ ** Based on ISO 3166-1 standard.
+ ** Natural key: alpha2Code (e.g., "US", "CA", "MX")
+ *******************************************************************************/
 @QMetaDataProducingEntity(produceTableMetaData = true, producePossibleValueSource = true)
 public class Country extends QRecordEntity
 {
@@ -51,6 +56,9 @@ public class Country extends QRecordEntity
    // Fluent setters                                                           //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Set the record ID and return this instance.
+    *******************************************************************************/
    public Country withId(Integer id)
    {
       this.id = id;
@@ -58,6 +66,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the two-letter country code and return this instance.
+    *******************************************************************************/
    public Country withAlpha2Code(String alpha2Code)
    {
       this.alpha2Code = alpha2Code;
@@ -65,6 +76,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the three-letter country code and return this instance.
+    *******************************************************************************/
    public Country withAlpha3Code(String alpha3Code)
    {
       this.alpha3Code = alpha3Code;
@@ -72,6 +86,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the numeric country code and return this instance.
+    *******************************************************************************/
    public Country withNumericCode(Integer numericCode)
    {
       this.numericCode = numericCode;
@@ -79,6 +96,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the display name and return this instance.
+    *******************************************************************************/
    public Country withName(String name)
    {
       this.name = name;
@@ -86,6 +106,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the official country name and return this instance.
+    *******************************************************************************/
    public Country withOfficialName(String officialName)
    {
       this.officialName = officialName;
@@ -93,6 +116,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set whether the record is active and return this instance.
+    *******************************************************************************/
    public Country withIsActive(Boolean isActive)
    {
       this.isActive = isActive;
@@ -100,6 +126,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the record creation time and return this instance.
+    *******************************************************************************/
    public Country withCreateDate(Instant createDate)
    {
       this.createDate = createDate;
@@ -107,6 +136,9 @@ public class Country extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the last modification time and return this instance.
+    *******************************************************************************/
    public Country withModifyDate(Instant modifyDate)
    {
       this.modifyDate = modifyDate;
@@ -119,54 +151,81 @@ public class Country extends QRecordEntity
    // Getters                                                                  //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Return the record ID.
+    *******************************************************************************/
    public Integer getId()
    {
       return id;
    }
 
 
+   /*******************************************************************************
+    ** Return the two-letter country code.
+    *******************************************************************************/
    public String getAlpha2Code()
    {
       return alpha2Code;
    }
 
 
+   /*******************************************************************************
+    ** Return the three-letter country code.
+    *******************************************************************************/
    public String getAlpha3Code()
    {
       return alpha3Code;
    }
 
 
+   /*******************************************************************************
+    ** Return the numeric country code.
+    *******************************************************************************/
    public Integer getNumericCode()
    {
       return numericCode;
    }
 
 
+   /*******************************************************************************
+    ** Return the display name.
+    *******************************************************************************/
    public String getName()
    {
       return name;
    }
 
 
+   /*******************************************************************************
+    ** Return the official country name.
+    *******************************************************************************/
    public String getOfficialName()
    {
       return officialName;
    }
 
 
+   /*******************************************************************************
+    ** Return whether the record is active.
+    *******************************************************************************/
    public Boolean getIsActive()
    {
       return isActive;
    }
 
 
+   /*******************************************************************************
+    ** Return the record creation time.
+    *******************************************************************************/
    public Instant getCreateDate()
    {
       return createDate;
    }
 
 
+   /*******************************************************************************
+    ** Return the last modification time.
+    *******************************************************************************/
    public Instant getModifyDate()
    {
       return modifyDate;

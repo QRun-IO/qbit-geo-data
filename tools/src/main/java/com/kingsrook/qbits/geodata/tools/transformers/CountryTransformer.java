@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Transforms dr5hn country data to our Country entity format.
- **
- ** Source format: {"id": 1, "name": "...", "iso2": "US", "iso3": "USA", "numeric_code": "840", ...}
- ** Target format: {"alpha2Code": "US", "alpha3Code": "USA", "numericCode": 840, "name": "..."}
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.transformers;
 
 
@@ -13,8 +12,16 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Transforms dr5hn country data to our Country entity format.
+ **
+ ** Source format: {"id": 1, "name": "...", "iso2": "US", "iso3": "USA", "numeric_code": "840", ...}
+ ** Target format: {"alpha2Code": "US", "alpha3Code": "USA", "numericCode": 840, "name": "..."}
+ *******************************************************************************/
 public class CountryTransformer implements DataTransformer
 {
+   private static final System.Logger LOG = System.getLogger(CountryTransformer.class.getName());
+
 
 
    /*******************************************************************************
@@ -36,7 +43,7 @@ public class CountryTransformer implements DataTransformer
          }
       }
 
-      System.out.println("  Transformed " + results.size() + " countries");
+      LOG.log(System.Logger.Level.INFO, "  Transformed " + results.size() + " countries");
       return results;
    }
 

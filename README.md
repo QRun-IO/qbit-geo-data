@@ -1,5 +1,7 @@
 # QBit: Geo Data
 
+**Local candidate** 0.3.0-RC.4 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. The pinned Gitea workflow runs verification with publishing disabled.
+
 [![Alpha](https://img.shields.io/badge/status-alpha-orange)]()
 [![CircleCI](https://circleci.com/gh/QRun-IO/qbit-geo-data.svg?style=shield)](https://circleci.com/gh/QRun-IO/qbit-geo-data)
 
@@ -7,8 +9,7 @@ Geographic reference data QBit providing countries, states/provinces, and cities
 
 ## Quick Start
 
-The current release is **0.2.0**. It requires Java 21 and QQQ 4.1 (built against
-`qqq-bom-pom` 4.1.0-RC.21). See [CHANGELOG.md](CHANGELOG.md).
+Install the parent and both modules from the repository root before using the local version. See [CHANGELOG.md](CHANGELOG.md).
 
 Add the dependency to your `pom.xml`:
 
@@ -16,7 +17,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-geo-data</artifactId>
-   <version>0.2.0</version>
+   <version>0.3.0-RC.4</version>
 </dependency>
 ```
 
@@ -187,3 +188,12 @@ unchanged. Verify each generated module archive against these root files when
 integrating the new parent.
 
 Apache-2.0 - See [LICENSE](LICENSE)
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `mvn -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-geo-data:0.3.0-RC.4` to a test application. The entry point is `com.kingsrook.qbits.geodata.GeoDataQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

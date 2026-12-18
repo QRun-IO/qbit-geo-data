@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Transforms dr5hn state data to our StateProvince entity format.
- **
- ** Source format: {"id": 1, "name": "...", "country_id": 233, "country_code": "US",
- **                 "state_code": "CA", "type": "state", ...}
- ** Target format: {"countryAlpha2": "US", "code": "CA", "name": "...", "subdivisionType": "State"}
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.transformers;
 
 
@@ -15,8 +13,17 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Transforms dr5hn state data to our StateProvince entity format.
+ **
+ ** Source format: {"id": 1, "name": "...", "country_id": 233, "country_code": "US",
+ **                 "state_code": "CA", "type": "state", ...}
+ ** Target format: {"countryAlpha2": "US", "code": "CA", "name": "...", "subdivisionType": "State"}
+ *******************************************************************************/
 public class StateTransformer implements DataTransformer
 {
+   private static final System.Logger LOG = System.getLogger(StateTransformer.class.getName());
+
    private Set<String> countryFilter;
 
 
@@ -51,7 +58,7 @@ public class StateTransformer implements DataTransformer
          }
       }
 
-      System.out.println("  Transformed " + results.size() + " states/provinces");
+      LOG.log(System.Logger.Level.INFO, "  Transformed " + results.size() + " states/provinces");
       return results;
    }
 

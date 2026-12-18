@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** MetaData producer for the Geo Data Sync process.
- **
- ** Defines a process that syncs all geographic reference data (countries,
- ** states/provinces, cities) from bundled JSON files into database tables.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.sync;
 
 
@@ -18,6 +17,12 @@ import com.kingsrook.qqq.backend.core.model.metadata.processes.QFunctionInputMet
 import com.kingsrook.qqq.backend.core.model.metadata.processes.QProcessMetaData;
 
 
+/*******************************************************************************
+ ** MetaData producer for the Geo Data Sync process.
+ **
+ ** Defines a process that syncs all geographic reference data (countries,
+ ** states/provinces, cities) from bundled JSON files into database tables.
+ *******************************************************************************/
 public class GeoDataSyncProcessMetaDataProducer implements MetaDataProducerInterface<QProcessMetaData>
 {
    public static final String NAME = "geoDataSync";

@@ -1,8 +1,8 @@
-/*******************************************************************************
- ** Writes transformed data to JSON files with consistent formatting.
- **
- ** Sorts entries for stable git diffs and uses pretty-printing for readability.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.writers;
 
 
@@ -16,8 +16,15 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Writes transformed data to JSON files with consistent formatting.
+ **
+ ** Sorts entries for stable git diffs and uses pretty-printing for readability.
+ *******************************************************************************/
 public class JsonDataWriter
 {
+   private static final System.Logger LOG = System.getLogger(JsonDataWriter.class.getName());
+
    private final Path outputDir;
 
 
@@ -92,6 +99,6 @@ public class JsonDataWriter
       // Write to file                                                        //
       //////////////////////////////////////////////////////////////////////////
       Files.writeString(filePath, json + "\n", StandardCharsets.UTF_8);
-      System.out.println("  Wrote " + data.size() + " entries to " + filePath);
+      LOG.log(System.Logger.Level.INFO, "  Wrote " + data.size() + " entries to " + filePath);
    }
 }

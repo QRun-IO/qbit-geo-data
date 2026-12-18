@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** Fetcher for dr5hn/countries-states-cities-database on GitHub.
- **
- ** Data is licensed under ODbL (Open Database License).
- ** Source: https://github.com/dr5hn/countries-states-cities-database
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.fetchers;
 
 
@@ -18,8 +17,16 @@ import java.time.Duration;
 import java.util.zip.GZIPInputStream;
 
 
+/*******************************************************************************
+ ** Fetcher for dr5hn/countries-states-cities-database on GitHub.
+ **
+ ** Data is licensed under ODbL (Open Database License).
+ ** Source: https://github.com/dr5hn/countries-states-cities-database
+ *******************************************************************************/
 public class Dr5hnFetcher implements DataFetcher
 {
+   private static final System.Logger LOG = System.getLogger(Dr5hnFetcher.class.getName());
+
    private static final String BASE_URL = "https://raw.githubusercontent.com/dr5hn/countries-states-cities-database/master/json/";
 
    private final HttpClient httpClient;
@@ -78,7 +85,7 @@ public class Dr5hnFetcher implements DataFetcher
    private String fetchGzip(String filename) throws IOException
    {
       String url = BASE_URL + filename;
-      System.out.println("Fetching: " + url);
+      LOG.log(System.Logger.Level.INFO, "Fetching: " + url);
 
       try
       {
@@ -96,7 +103,7 @@ public class Dr5hnFetcher implements DataFetcher
          }
 
          byte[] compressed = response.body();
-         System.out.println("  Fetched " + compressed.length + " bytes (compressed)");
+         LOG.log(System.Logger.Level.INFO, "  Fetched " + compressed.length + " bytes (compressed)");
 
          //////////////////////////////////////////////////////////////////////////
          // Decompress gzip content                                              //
@@ -104,7 +111,7 @@ public class Dr5hnFetcher implements DataFetcher
          try(GZIPInputStream gzipStream = new GZIPInputStream(new ByteArrayInputStream(compressed)))
          {
             String decompressed = new String(gzipStream.readAllBytes(), StandardCharsets.UTF_8);
-            System.out.println("  Decompressed to " + decompressed.length() + " bytes");
+            LOG.log(System.Logger.Level.INFO, "  Decompressed to " + decompressed.length() + " bytes");
             return decompressed;
          }
       }
@@ -123,7 +130,7 @@ public class Dr5hnFetcher implements DataFetcher
    private String fetch(String filename) throws IOException
    {
       String url = BASE_URL + filename;
-      System.out.println("Fetching: " + url);
+      LOG.log(System.Logger.Level.INFO, "Fetching: " + url);
 
       try
       {
@@ -141,7 +148,7 @@ public class Dr5hnFetcher implements DataFetcher
          }
 
          String body = response.body();
-         System.out.println("  Fetched " + body.length() + " bytes");
+         LOG.log(System.Logger.Level.INFO, "  Fetched " + body.length() + " bytes");
          return body;
       }
       catch(InterruptedException e)

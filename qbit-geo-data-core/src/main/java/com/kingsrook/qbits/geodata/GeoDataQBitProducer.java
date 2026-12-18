@@ -1,14 +1,16 @@
-/*******************************************************************************
- ** Producer for the Geographic Data QBit.
- **
- ** Produces country, state/province, and city reference data tables with
- ** support for table prefixing and multi-instance deployment.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata;
 
 
 import java.util.ArrayList;
 import java.util.List;
+import com.kingsrook.qbits.geodata.model.City;
+import com.kingsrook.qbits.geodata.model.Country;
+import com.kingsrook.qbits.geodata.model.StateProvince;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerHelper;
 import com.kingsrook.qqq.backend.core.model.metadata.MetaDataProducerInterface;
@@ -19,11 +21,14 @@ import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitProducer;
 import com.kingsrook.qqq.backend.core.model.metadata.qbits.SourceQBitAware;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
-import com.kingsrook.qbits.geodata.model.City;
-import com.kingsrook.qbits.geodata.model.Country;
-import com.kingsrook.qbits.geodata.model.StateProvince;
 
 
+/*******************************************************************************
+ ** Producer for the Geographic Data QBit.
+ **
+ ** Produces country, state/province, and city reference data tables with
+ ** support for table prefixing and multi-instance deployment.
+ *******************************************************************************/
 public class GeoDataQBitProducer implements QBitProducer
 {
    public static final String GROUP_ID    = "com.kingsrook.qbits";
@@ -138,9 +143,9 @@ public class GeoDataQBitProducer implements QBitProducer
             //////////////////////////////////////////////////////////////////
             // Only prefix our own tables, not external PVS references     //
             //////////////////////////////////////////////////////////////////
-            if(pvsName.equals(Country.TABLE_NAME) ||
-               pvsName.equals(StateProvince.TABLE_NAME) ||
-               pvsName.equals(City.TABLE_NAME))
+            if(pvsName.equals(Country.TABLE_NAME)
+               || pvsName.equals(StateProvince.TABLE_NAME)
+               || pvsName.equals(City.TABLE_NAME))
             {
                field.setPossibleValueSourceName(config.applyPrefix(pvsName));
             }
@@ -179,6 +184,9 @@ public class GeoDataQBitProducer implements QBitProducer
    // Fluent setters                                                           //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Set the geographic table configuration and return this instance.
+    *******************************************************************************/
    public GeoDataQBitProducer withConfig(GeoDataQBitConfig config)
    {
       this.config = config;
@@ -186,6 +194,9 @@ public class GeoDataQBitProducer implements QBitProducer
    }
 
 
+   /*******************************************************************************
+    ** Return the geographic table configuration.
+    *******************************************************************************/
    public GeoDataQBitConfig getConfig()
    {
       return config;

@@ -1,12 +1,8 @@
-/*******************************************************************************
- ** Sync step for loading and updating geographic reference data.
- **
- ** Syncs all three entity types (Country, StateProvince, City) from bundled
- ** JSON files into database tables. Performs natural key upsert:
- ** - Country: by alpha2Code
- ** - StateProvince: by countryId + code (countryAlpha2 resolved to the persisted country)
- ** - City: by stateProvinceId + name + latitude + longitude (codes resolved to the persisted state)
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.sync;
 
 
@@ -20,13 +16,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import com.kingsrook.qqq.backend.core.actions.processes.BackendStep;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
-import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
 import com.kingsrook.qqq.backend.core.actions.tables.InsertAction;
 import com.kingsrook.qqq.backend.core.actions.tables.QueryAction;
 import com.kingsrook.qqq.backend.core.actions.tables.UpdateAction;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.logging.QLogger;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepInput;
+import com.kingsrook.qqq.backend.core.model.actions.processes.RunBackendStepOutput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.insert.InsertInput;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QQueryFilter;
 import com.kingsrook.qqq.backend.core.model.actions.tables.query.QueryInput;
@@ -38,6 +34,15 @@ import org.json.JSONObject;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Sync step for loading and updating geographic reference data.
+ **
+ ** Syncs all three entity types (Country, StateProvince, City) from bundled
+ ** JSON files into database tables. Performs natural key upsert:
+ ** - Country: by alpha2Code
+ ** - StateProvince: by countryId + code (countryAlpha2 resolved to the persisted country)
+ ** - City: by stateProvinceId + name + latitude + longitude (codes resolved to the persisted state)
+ *******************************************************************************/
 public class GeoDataSyncStep implements BackendStep
 {
    private static final QLogger LOG = QLogger.getLogger(GeoDataSyncStep.class);
@@ -338,6 +343,7 @@ public class GeoDataSyncStep implements BackendStep
    /*******************************************************************************
     ** Do not report a successful sync when a native action rejected rows.
     *******************************************************************************/
+
    private void requireSuccess(String tableName, int expected, List<QRecord> records) throws QException
    {
       if(records == null || records.size() != expected || records.stream().anyMatch(record -> !record.getErrors().isEmpty()))

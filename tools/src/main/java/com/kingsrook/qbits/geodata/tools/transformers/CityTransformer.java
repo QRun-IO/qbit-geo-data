@@ -1,12 +1,8 @@
-/*******************************************************************************
- ** Transforms dr5hn city data to our City entity format.
- **
- ** Source format: {"id": 1, "name": "...", "state_id": 1416, "state_code": "CA",
- **                 "country_id": 233, "country_code": "US", "latitude": "34.05",
- **                 "longitude": "-118.24", ...}
- ** Target format: {"countryAlpha2": "US", "stateCode": "CA", "name": "...",
- **                 "latitude": 34.05, "longitude": -118.24, ...}
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.transformers;
 
 
@@ -18,8 +14,19 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Transforms dr5hn city data to our City entity format.
+ **
+ ** Source format: {"id": 1, "name": "...", "state_id": 1416, "state_code": "CA",
+ **                 "country_id": 233, "country_code": "US", "latitude": "34.05",
+ **                 "longitude": "-118.24", ...}
+ ** Target format: {"countryAlpha2": "US", "stateCode": "CA", "name": "...",
+ **                 "latitude": 34.05, "longitude": -118.24, ...}
+ *******************************************************************************/
 public class CityTransformer implements DataTransformer
 {
+   private static final System.Logger LOG = System.getLogger(CityTransformer.class.getName());
+
    private Integer minPopulation;
    private Set<String> countryFilter;
 
@@ -93,9 +100,9 @@ public class CityTransformer implements DataTransformer
          }
       }
 
-      System.out.println("  Transformed " + results.size() + " cities" +
-         (skippedPopulation > 0 ? " (skipped " + skippedPopulation + " below population threshold)" : "") +
-         (skippedCountry > 0 ? " (skipped " + skippedCountry + " outside country filter)" : ""));
+      LOG.log(System.Logger.Level.INFO, "  Transformed " + results.size() + " cities"
+         + (skippedPopulation > 0 ? " (skipped " + skippedPopulation + " below population threshold)" : "")
+         + (skippedCountry > 0 ? " (skipped " + skippedCountry + " outside country filter)" : ""));
       return results;
    }
 
