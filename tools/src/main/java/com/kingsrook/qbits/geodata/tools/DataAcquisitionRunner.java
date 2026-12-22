@@ -1,17 +1,12 @@
-/*******************************************************************************
- ** Main entry point for geo-data acquisition.
- **
- ** Fetches geographic data from external sources, transforms it to our entity
- ** format, and writes it to JSON files for inclusion in the QBit.
- **
- ** Usage:
- **   mvn exec:java
- **   mvn exec:java -Dexec.args="--min-city-population=50000"
- **   mvn exec:java -Dexec.args="--countries-only"
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools;
 
 
+import java.io.PrintStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -27,8 +22,21 @@ import com.kingsrook.qbits.geodata.tools.writers.JsonDataWriter;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Main entry point for geo-data acquisition.
+ **
+ ** Fetches geographic data from external sources, transforms it to our entity
+ ** format, and writes it to JSON files for inclusion in the QBit.
+ **
+ ** Usage:
+ **   mvn exec:java
+ **   mvn exec:java -Dexec.args="--min-city-population=50000"
+ **   mvn exec:java -Dexec.args="--countries-only"
+ *******************************************************************************/
 public class DataAcquisitionRunner
 {
+   private static final System.Logger LOG = System.getLogger(DataAcquisitionRunner.class.getName());
+
    private static final Path DEFAULT_OUTPUT_DIR = Paths.get("../qbit-geo-data-core/src/main/resources/data");
 
    private Path outputDir = DEFAULT_OUTPUT_DIR;
@@ -53,8 +61,7 @@ public class DataAcquisitionRunner
       }
       catch(Exception e)
       {
-         System.err.println("Error: " + e.getMessage());
-         e.printStackTrace();
+         LOG.log(System.Logger.Level.ERROR, "Geo data acquisition failed", e);
          System.exit(1);
       }
    }
@@ -95,13 +102,13 @@ public class DataAcquisitionRunner
          }
          else if(arg.equals("--help") || arg.equals("-h"))
          {
-            printHelp();
+            printHelp(System.out);
             System.exit(0);
          }
          else
          {
-            System.err.println("Unknown argument: " + arg);
-            printHelp();
+            LOG.log(System.Logger.Level.ERROR, "Unknown argument: " + arg);
+            printHelp(System.out);
             System.exit(1);
          }
       }
@@ -112,18 +119,18 @@ public class DataAcquisitionRunner
    /*******************************************************************************
     ** Print usage help.
     *******************************************************************************/
-   private void printHelp()
+   private void printHelp(PrintStream output)
    {
-      System.out.println("Usage: DataAcquisitionRunner [options]");
-      System.out.println();
-      System.out.println("Options:");
-      System.out.println("  --output-dir=<path>          Output directory (default: ../qbit-geo-data-core/src/main/resources/data)");
-      System.out.println("  --min-city-population=<n>    Only include cities with population >= n");
-      System.out.println("  --countries=<codes>          Comma-separated country codes to include (e.g., US,CA,MX)");
-      System.out.println("  --countries-only             Only fetch and write countries");
-      System.out.println("  --states-only                Only fetch and write states");
-      System.out.println("  --cities-only                Only fetch and write cities");
-      System.out.println("  --help, -h                   Show this help");
+      output.println("Usage: DataAcquisitionRunner [options]");
+      output.println();
+      output.println("Options:");
+      output.println("  --output-dir=<path>          Output directory (default: ../qbit-geo-data-core/src/main/resources/data)");
+      output.println("  --min-city-population=<n>    Only include cities with population >= n");
+      output.println("  --countries=<codes>          Comma-separated country codes to include (e.g., US,CA,MX)");
+      output.println("  --countries-only             Only fetch and write countries");
+      output.println("  --states-only                Only fetch and write states");
+      output.println("  --cities-only                Only fetch and write cities");
+      output.println("  --help, -h                   Show this help");
    }
 
 
@@ -133,17 +140,17 @@ public class DataAcquisitionRunner
     *******************************************************************************/
    public void run() throws Exception
    {
-      System.out.println("=== Geo-Data Acquisition ===");
-      System.out.println("Output directory: " + outputDir.toAbsolutePath());
+      LOG.log(System.Logger.Level.INFO, "=== Geo-Data Acquisition ===");
+      LOG.log(System.Logger.Level.INFO, "Output directory: " + outputDir.toAbsolutePath());
       if(minCityPopulation != null)
       {
-         System.out.println("Min city population: " + minCityPopulation);
+         LOG.log(System.Logger.Level.INFO, "Min city population: " + minCityPopulation);
       }
       if(countryFilter != null)
       {
-         System.out.println("Country filter: " + countryFilter);
+         LOG.log(System.Logger.Level.INFO, "Country filter: " + countryFilter);
       }
-      System.out.println();
+
 
       DataFetcher fetcher = new Dr5hnFetcher();
       JsonDataWriter writer = new JsonDataWriter(outputDir);
@@ -160,11 +167,11 @@ public class DataAcquisitionRunner
       //////////////////////////////////////////////////////////////////////////
       if(fetchCountries)
       {
-         System.out.println("Countries:");
+         LOG.log(System.Logger.Level.INFO, "Countries:");
          String countriesJson = fetcher.fetchCountries();
          List<JSONObject> countries = new CountryTransformer().transform(countriesJson);
          writer.writeCountries(countries);
-         System.out.println();
+
       }
 
       //////////////////////////////////////////////////////////////////////////
@@ -172,7 +179,7 @@ public class DataAcquisitionRunner
       //////////////////////////////////////////////////////////////////////////
       if(fetchStates)
       {
-         System.out.println("States/Provinces:");
+         LOG.log(System.Logger.Level.INFO, "States/Provinces:");
          String statesJson = fetcher.fetchStates();
          StateTransformer transformer = new StateTransformer();
          if(countryFilter != null)
@@ -181,7 +188,7 @@ public class DataAcquisitionRunner
          }
          List<JSONObject> states = transformer.transform(statesJson);
          writer.writeStates(states);
-         System.out.println();
+
       }
 
       //////////////////////////////////////////////////////////////////////////
@@ -189,7 +196,7 @@ public class DataAcquisitionRunner
       //////////////////////////////////////////////////////////////////////////
       if(fetchCities)
       {
-         System.out.println("Cities:");
+         LOG.log(System.Logger.Level.INFO, "Cities:");
          String citiesJson = fetcher.fetchCities();
          CityTransformer transformer = new CityTransformer();
          if(minCityPopulation != null)
@@ -202,9 +209,9 @@ public class DataAcquisitionRunner
          }
          List<JSONObject> cities = transformer.transform(citiesJson);
          writer.writeCities(cities);
-         System.out.println();
+
       }
 
-      System.out.println("=== Complete ===");
+      LOG.log(System.Logger.Level.INFO, "=== Complete ===");
    }
 }

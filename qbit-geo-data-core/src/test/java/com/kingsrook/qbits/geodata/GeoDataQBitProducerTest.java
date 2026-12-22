@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Unit tests for GeoDataQBitProducer.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata;
 
 
@@ -12,6 +14,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 
+/*******************************************************************************
+ ** Unit tests for GeoDataQBitProducer.
+ *******************************************************************************/
 class GeoDataQBitProducerTest
 {
 
@@ -165,6 +170,6 @@ class GeoDataQBitProducerTest
    {
       assertThat(GeoDataQBitProducer.GROUP_ID).isEqualTo("com.kingsrook.qbits");
       assertThat(GeoDataQBitProducer.ARTIFACT_ID).isEqualTo("qbit-geo-data");
-      assertThat(GeoDataQBitProducer.VERSION).isEqualTo("0.2.0");
+      assertThat(GeoDataQBitProducer.VERSION).isEqualTo("0.3.0");
    }
 }

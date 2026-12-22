@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** City entity for geographic reference data.
- **
- ** Based on GeoNames data (cities with population > 15,000).
- ** Natural key: stateProvinceId + name
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.model;
 
 
@@ -14,6 +13,12 @@ import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 
 
+/*******************************************************************************
+ ** City entity for geographic reference data.
+ **
+ ** Based on GeoNames data (cities with population > 15,000).
+ ** Natural key: stateProvinceId + name
+ *******************************************************************************/
 @QMetaDataProducingEntity(produceTableMetaData = true, producePossibleValueSource = true)
 public class City extends QRecordEntity
 {
@@ -58,6 +63,9 @@ public class City extends QRecordEntity
    // Fluent setters                                                           //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Set the record ID and return this instance.
+    *******************************************************************************/
    public City withId(Integer id)
    {
       this.id = id;
@@ -65,6 +73,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the parent subdivision ID and return this instance.
+    *******************************************************************************/
    public City withStateProvinceId(Integer stateProvinceId)
    {
       this.stateProvinceId = stateProvinceId;
@@ -72,6 +83,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the display name and return this instance.
+    *******************************************************************************/
    public City withName(String name)
    {
       this.name = name;
@@ -79,6 +93,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the ASCII spelling of the city name and return this instance.
+    *******************************************************************************/
    public City withAsciiName(String asciiName)
    {
       this.asciiName = asciiName;
@@ -86,6 +103,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the city population and return this instance.
+    *******************************************************************************/
    public City withPopulation(Integer population)
    {
       this.population = population;
@@ -93,6 +113,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the latitude in degrees and return this instance.
+    *******************************************************************************/
    public City withLatitude(BigDecimal latitude)
    {
       this.latitude = latitude;
@@ -100,6 +123,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the longitude in degrees and return this instance.
+    *******************************************************************************/
    public City withLongitude(BigDecimal longitude)
    {
       this.longitude = longitude;
@@ -107,6 +133,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the city time zone and return this instance.
+    *******************************************************************************/
    public City withTimezone(String timezone)
    {
       this.timezone = timezone;
@@ -114,6 +143,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set whether the record is active and return this instance.
+    *******************************************************************************/
    public City withIsActive(Boolean isActive)
    {
       this.isActive = isActive;
@@ -121,6 +153,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the record creation time and return this instance.
+    *******************************************************************************/
    public City withCreateDate(Instant createDate)
    {
       this.createDate = createDate;
@@ -128,6 +163,9 @@ public class City extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the last modification time and return this instance.
+    *******************************************************************************/
    public City withModifyDate(Instant modifyDate)
    {
       this.modifyDate = modifyDate;
@@ -140,66 +178,99 @@ public class City extends QRecordEntity
    // Getters                                                                  //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Return the record ID.
+    *******************************************************************************/
    public Integer getId()
    {
       return id;
    }
 
 
+   /*******************************************************************************
+    ** Return the parent subdivision ID.
+    *******************************************************************************/
    public Integer getStateProvinceId()
    {
       return stateProvinceId;
    }
 
 
+   /*******************************************************************************
+    ** Return the display name.
+    *******************************************************************************/
    public String getName()
    {
       return name;
    }
 
 
+   /*******************************************************************************
+    ** Return the ASCII spelling of the city name.
+    *******************************************************************************/
    public String getAsciiName()
    {
       return asciiName;
    }
 
 
+   /*******************************************************************************
+    ** Return the city population.
+    *******************************************************************************/
    public Integer getPopulation()
    {
       return population;
    }
 
 
+   /*******************************************************************************
+    ** Return the latitude in degrees.
+    *******************************************************************************/
    public BigDecimal getLatitude()
    {
       return latitude;
    }
 
 
+   /*******************************************************************************
+    ** Return the longitude in degrees.
+    *******************************************************************************/
    public BigDecimal getLongitude()
    {
       return longitude;
    }
 
 
+   /*******************************************************************************
+    ** Return the city time zone.
+    *******************************************************************************/
    public String getTimezone()
    {
       return timezone;
    }
 
 
+   /*******************************************************************************
+    ** Return whether the record is active.
+    *******************************************************************************/
    public Boolean getIsActive()
    {
       return isActive;
    }
 
 
+   /*******************************************************************************
+    ** Return the record creation time.
+    *******************************************************************************/
    public Instant getCreateDate()
    {
       return createDate;
    }
 
 
+   /*******************************************************************************
+    ** Return the last modification time.
+    *******************************************************************************/
    public Instant getModifyDate()
    {
       return modifyDate;

@@ -16,6 +16,10 @@
    <name>QBit Geographic Data - Tools</name>
    <description>Data acquisition and formatting utilities for geo-data</description>
 
+   <properties>
+      <qbit.noticesDirectory>${project.basedir}/..</qbit.noticesDirectory>
+   </properties>
+
    <dependencies>
       <!-- JSON Processing -->
       <dependency>

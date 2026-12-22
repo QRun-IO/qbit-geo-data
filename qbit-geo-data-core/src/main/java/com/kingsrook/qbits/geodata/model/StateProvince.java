@@ -1,9 +1,8 @@
-/*******************************************************************************
- ** State/Province entity for geographic reference data.
- **
- ** Based on ISO 3166-2 standard.
- ** Natural key: countryId + code (e.g., US + "CA" for California)
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.model;
 
 
@@ -13,6 +12,12 @@ import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
 
 
+/*******************************************************************************
+ ** State/Province entity for geographic reference data.
+ **
+ ** Based on ISO 3166-2 standard.
+ ** Natural key: countryId + code (e.g., US + "CA" for California)
+ *******************************************************************************/
 @QMetaDataProducingEntity(produceTableMetaData = true, producePossibleValueSource = true)
 public class StateProvince extends QRecordEntity
 {
@@ -48,6 +53,9 @@ public class StateProvince extends QRecordEntity
    // Fluent setters                                                           //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Set the record ID and return this instance.
+    *******************************************************************************/
    public StateProvince withId(Integer id)
    {
       this.id = id;
@@ -55,6 +63,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the parent country ID and return this instance.
+    *******************************************************************************/
    public StateProvince withCountryId(Integer countryId)
    {
       this.countryId = countryId;
@@ -62,6 +73,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the subdivision code and return this instance.
+    *******************************************************************************/
    public StateProvince withCode(String code)
    {
       this.code = code;
@@ -69,6 +83,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the display name and return this instance.
+    *******************************************************************************/
    public StateProvince withName(String name)
    {
       this.name = name;
@@ -76,6 +93,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the administrative subdivision type and return this instance.
+    *******************************************************************************/
    public StateProvince withSubdivisionType(String subdivisionType)
    {
       this.subdivisionType = subdivisionType;
@@ -83,6 +103,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set whether the record is active and return this instance.
+    *******************************************************************************/
    public StateProvince withIsActive(Boolean isActive)
    {
       this.isActive = isActive;
@@ -90,6 +113,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the record creation time and return this instance.
+    *******************************************************************************/
    public StateProvince withCreateDate(Instant createDate)
    {
       this.createDate = createDate;
@@ -97,6 +123,9 @@ public class StateProvince extends QRecordEntity
    }
 
 
+   /*******************************************************************************
+    ** Set the last modification time and return this instance.
+    *******************************************************************************/
    public StateProvince withModifyDate(Instant modifyDate)
    {
       this.modifyDate = modifyDate;
@@ -109,48 +138,72 @@ public class StateProvince extends QRecordEntity
    // Getters                                                                  //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Return the record ID.
+    *******************************************************************************/
    public Integer getId()
    {
       return id;
    }
 
 
+   /*******************************************************************************
+    ** Return the parent country ID.
+    *******************************************************************************/
    public Integer getCountryId()
    {
       return countryId;
    }
 
 
+   /*******************************************************************************
+    ** Return the subdivision code.
+    *******************************************************************************/
    public String getCode()
    {
       return code;
    }
 
 
+   /*******************************************************************************
+    ** Return the display name.
+    *******************************************************************************/
    public String getName()
    {
       return name;
    }
 
 
+   /*******************************************************************************
+    ** Return the administrative subdivision type.
+    *******************************************************************************/
    public String getSubdivisionType()
    {
       return subdivisionType;
    }
 
 
+   /*******************************************************************************
+    ** Return whether the record is active.
+    *******************************************************************************/
    public Boolean getIsActive()
    {
       return isActive;
    }
 
 
+   /*******************************************************************************
+    ** Return the record creation time.
+    *******************************************************************************/
    public Instant getCreateDate()
    {
       return createDate;
    }
 
 
+   /*******************************************************************************
+    ** Return the last modification time.
+    *******************************************************************************/
    public Instant getModifyDate()
    {
       return modifyDate;

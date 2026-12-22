@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **The 0.3 line carries the 0.2 fixes.** `0.3.0-RC.1` was cut from a branch that did not have them: on QQQ 4.1 its producer
+  returned without adding a table (`instance.getTable("<prefix>_country")` was null), exactly as 0.1.0 did, and its sync wrote
+  countries only. Everything listed under 0.2.0 below (the entities ask for their tables, the sync resolves country and state
+  keys and fails on a rejected row) is now on this line too. An application on `0.2.0-RC.2` changes nothing but the version.
+  `0.3.0-RC.1` should not be used.
+
+### Changed
+- Build 0.3.0-RC.4 locally with QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. Keep Gitea publishing disabled.
+- Use the parent build configuration across both modules. Keep command help on standard output and send acquisition progress to the logger.
+- `GeoDataQBitProducer.VERSION` is `0.3.0`.
+- Built against `qqq-bom-pom` 4.1.0-RC.26 with `qbit-build-parent` 2.2.1 (as 0.3.0-RC.1 was); the 0.2 line was built against
+  4.1.0-RC.21.
+
 ## [0.2.0] - 2026-11-06
 
 Published as `com.kingsrook.qbits:qbit-geo-data:0.2.0` on the QRun-IO Gitea Maven
@@ -52,6 +66,10 @@ This is the first release that works on QQQ 4.1; 0.1.0 was built against QQQ 0.3
 
 ### Changed
 - Upgraded to QQQ 0.35.0 with Java 21 support
+- Re-pinned to qbit-build-parent 2.0.0 (QQQ 4.0.0); opt-in `qqq-snapshot` Maven profile builds against QQQ 4.1.0-SNAPSHOT
+
+### Fixed
+- Published module poms name their parent by its real version instead of `${revision}` (flatten-maven-plugin)
 
 ## [0.1.0-alpha] - 2024-12-28
 

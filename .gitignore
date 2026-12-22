@@ -22,3 +22,8 @@ Thumbs.db
 
 # Generated
 generated/
+
+.claude/
+
+# flatten-maven-plugin output
+.flattened-pom.xml

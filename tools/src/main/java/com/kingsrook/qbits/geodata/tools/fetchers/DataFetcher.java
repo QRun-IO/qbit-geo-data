@@ -1,12 +1,17 @@
-/*******************************************************************************
- ** Interface for fetching geographic data from external sources.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.fetchers;
 
 
 import java.io.IOException;
 
 
+/*******************************************************************************
+ ** Interface for fetching geographic data from external sources.
+ *******************************************************************************/
 public interface DataFetcher
 {
    /*******************************************************************************

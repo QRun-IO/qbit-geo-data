@@ -1,10 +1,8 @@
-/*******************************************************************************
- ** Liquibase changelog generator for the Geographic Data QBit.
- **
- ** Reads the bundled changelog template and generates a final changelog with:
- ** - Prefix substitution for table/constraint/index names
- ** - Section removal for disabled entities
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.liquibase;
 
 
@@ -17,13 +15,20 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import com.kingsrook.qbits.geodata.GeoDataQBitConfig;
 import com.kingsrook.qqq.backend.core.logging.QLogger;
 import com.kingsrook.qqq.backend.core.utils.StringUtils;
-import com.kingsrook.qbits.geodata.GeoDataQBitConfig;
 
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
 
+/*******************************************************************************
+ ** Liquibase changelog generator for the Geographic Data QBit.
+ **
+ ** Reads the bundled changelog template and generates a final changelog with:
+ ** - Prefix substitution for table/constraint/index names
+ ** - Section removal for disabled entities
+ *******************************************************************************/
 public class GeoDataLiquibaseGenerator
 {
    private static final QLogger LOG = QLogger.getLogger(GeoDataLiquibaseGenerator.class);

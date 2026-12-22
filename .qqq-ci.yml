@@ -7,10 +7,10 @@ api_checks: false
 docs_only: false
 release_on_main: false
 release_tag_policy: stable
-test_branch_policy: non-release
+test_branch_policy: non-release-no-hotfix-integration
 publish:
   snapshot: true
   release_candidate: true
   release: true
+  hotfix: true
   asciidoc: false
-release_completion: false

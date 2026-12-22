@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Unit tests for GeoDataSyncProcessMetaDataProducer.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.sync;
 
 
@@ -10,6 +12,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 
+/*******************************************************************************
+ ** Unit tests for GeoDataSyncProcessMetaDataProducer.
+ *******************************************************************************/
 class GeoDataSyncProcessMetaDataProducerTest
 {
 

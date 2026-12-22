@@ -1,6 +1,8 @@
-/*******************************************************************************
- ** Interface for transforming source data to entity format.
- *******************************************************************************/
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.kingsrook.qbits.geodata.tools.transformers;
 
 
@@ -8,6 +10,9 @@ import java.util.List;
 import org.json.JSONObject;
 
 
+/*******************************************************************************
+ ** Interface for transforming source data to entity format.
+ *******************************************************************************/
 public interface DataTransformer
 {
    /*******************************************************************************

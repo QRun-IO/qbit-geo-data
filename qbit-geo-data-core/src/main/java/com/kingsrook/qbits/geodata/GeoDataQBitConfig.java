@@ -1,3 +1,21 @@
+/*
+ * Copyright (c) 2022-2025 QRunIO, LLC
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.kingsrook.qbits.geodata;
+
+
+import java.util.ArrayList;
+import java.util.List;
+import com.kingsrook.qbits.geodata.model.City;
+import com.kingsrook.qbits.geodata.model.Country;
+import com.kingsrook.qbits.geodata.model.StateProvince;
+import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
+import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitConfig;
+import com.kingsrook.qqq.backend.core.utils.StringUtils;
+
+
 /*******************************************************************************
  ** Configuration class for the Geographic Data QBit.
  **
@@ -6,19 +24,6 @@
  ** - Selective table enablement (countries, states, cities)
  ** - Country filtering for regional deployments
  *******************************************************************************/
-package com.kingsrook.qbits.geodata;
-
-
-import java.util.ArrayList;
-import java.util.List;
-import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
-import com.kingsrook.qqq.backend.core.model.metadata.qbits.QBitConfig;
-import com.kingsrook.qqq.backend.core.utils.StringUtils;
-import com.kingsrook.qbits.geodata.model.City;
-import com.kingsrook.qbits.geodata.model.Country;
-import com.kingsrook.qbits.geodata.model.StateProvince;
-
-
 public class GeoDataQBitConfig implements QBitConfig
 {
    private String       backendName;
@@ -100,12 +105,18 @@ public class GeoDataQBitConfig implements QBitConfig
    // Getters and fluent setters                                               //
    //////////////////////////////////////////////////////////////////////////////
 
+   /*******************************************************************************
+    ** Return the backend used by the geographic tables.
+    *******************************************************************************/
    public String getBackendName()
    {
       return backendName;
    }
 
 
+   /*******************************************************************************
+    ** Set the backend used by the geographic tables and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withBackendName(String backendName)
    {
       this.backendName = backendName;
@@ -113,12 +124,18 @@ public class GeoDataQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the prefix for this set of geographic tables.
+    *******************************************************************************/
    public String getTableNamePrefix()
    {
       return tableNamePrefix;
    }
 
 
+   /*******************************************************************************
+    ** Set the prefix for this set of geographic tables and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withTableNamePrefix(String tableNamePrefix)
    {
       this.tableNamePrefix = tableNamePrefix;
@@ -126,12 +143,18 @@ public class GeoDataQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return whether to register the country table.
+    *******************************************************************************/
    public Boolean getEnableCountries()
    {
       return enableCountries;
    }
 
 
+   /*******************************************************************************
+    ** Set whether to register the country table and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withEnableCountries(Boolean enableCountries)
    {
       this.enableCountries = enableCountries;
@@ -139,12 +162,18 @@ public class GeoDataQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return whether to register the subdivision table.
+    *******************************************************************************/
    public Boolean getEnableStateProvinces()
    {
       return enableStateProvinces;
    }
 
 
+   /*******************************************************************************
+    ** Set whether to register the subdivision table and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withEnableStateProvinces(Boolean enableStateProvinces)
    {
       this.enableStateProvinces = enableStateProvinces;
@@ -152,12 +181,18 @@ public class GeoDataQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return whether to register the city table.
+    *******************************************************************************/
    public Boolean getEnableCities()
    {
       return enableCities;
    }
 
 
+   /*******************************************************************************
+    ** Set whether to register the city table and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withEnableCities(Boolean enableCities)
    {
       this.enableCities = enableCities;
@@ -165,12 +200,18 @@ public class GeoDataQBitConfig implements QBitConfig
    }
 
 
+   /*******************************************************************************
+    ** Return the countries to include.
+    *******************************************************************************/
    public List<String> getCountryFilter()
    {
       return countryFilter;
    }
 
 
+   /*******************************************************************************
+    ** Set the countries to include and return this instance.
+    *******************************************************************************/
    public GeoDataQBitConfig withCountryFilter(List<String> countryFilter)
    {
       this.countryFilter = countryFilter;
